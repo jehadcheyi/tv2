@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:pathData="M0,0h320v180h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="320"
+                android:endY="180"
+                android:type="linear">
+                <item android:color="#0B1020" android:offset="0.0" />
+                <item android:color="#151D30" android:offset="0.65" />
+                <item android:color="#231D4B" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Decorative accent glow -->
+    <path
+        android:pathData="M245,90 A55,55 0 1,1 244.99,90 Z"
+        android:fillColor="#1418C6B8" />
+    <!-- TV Screen Icon -->
+    <path
+        android:pathData="M62,56 H122 A8,8 0 0,1 130,64 V108 A8,8 0 0,1 122,116 H62 A8,8 0 0,1 54,108 V64 A8,8 0 0,1 62,56 Z"
+        android:fillColor="#151D30"
+        android:strokeWidth="3.5"
+        android:strokeColor="#18C6B8" />
+    <path
+        android:pathData="M78,125 H106"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeColor="#8067FF" />
+    <path
+        android:pathData="M84,72 L108,86 L84,100 Z"
+        android:fillColor="#FFFFFF" />
+    <!-- Stylized KV monogram bar -->
+    <path
+        android:pathData="M156,74 H258"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFFFF" />
+    <path
+        android:pathData="M156,96 H226"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeColor="#18C6B8" />
+    <path
+        android:pathData="M156,114 H202"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeColor="#8067FF" />
+</vector>

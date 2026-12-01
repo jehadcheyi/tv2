@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account preferences, playback settings, and custom playlist configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name shown in profile and TV header." },
+        "email": { "type": "string", "description": "User email address from Google Sign-In." },
+        "language": { "type": "string", "enum": ["SORANI", "KURMANJI", "ARABIC", "ENGLISH"] },
+        "preferredQuality": { "type": "string", "enum": ["AUTO", "1080P", "720P", "480P"] },
+        "subtitlesEnabled": { "type": "boolean" },
+        "subtitleLanguage": { "type": "string" },
+        "customM3uUrl": { "type": "string" },
+        "customXmltvUrl": { "type": "string" },
+        "apiServerUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "language", "preferredQuality", "subtitlesEnabled", "subtitleLanguage", "createdAt", "updatedAt"]
+    },
+    "FavoriteChannel": {
+      "title": "FavoriteChannel",
+      "description": "User-favorited live TV channel synchronized across devices.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "category": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "channelName", "category", "logoUrl", "streamUrl", "createdAt", "updatedAt"]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "Recently watched live TV channel entry.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "category": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "lastWatchedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "channelName", "category", "logoUrl", "streamUrl", "lastWatchedAt", "createdAt", "updatedAt"]
+    },
+    "RegisteredDevice": {
+      "title": "RegisteredDevice",
+      "description": "Registered Android TV, Google TV, phone, or tablet device.",
+      "type": "object",
+      "properties": {
+        "deviceId": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "platform": { "type": "string", "enum": ["ANDROID_TV", "GOOGLE_TV", "MOBILE", "TABLET"] },
+        "appVersion": { "type": "string" },
+        "active": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deviceId", "deviceName", "platform", "appVersion", "active", "lastSeenAt", "createdAt", "updatedAt"]
+    },
+    "CustomChannel": {
+      "title": "CustomChannel",
+      "description": "User-managed custom authorized television stream channel.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "streamType": { "type": "string", "enum": ["HLS", "DASH"] },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "streamUrl", "logoUrl", "category", "streamType", "enabled", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user KurdVision TV profile and preferences."
+    },
+    "/users/{userId}/favorites/{channelId}": {
+      "schema": { "$ref": "#/entities/FavoriteChannel" },
+      "description": "Synced favorite channels for the authenticated user."
+    },
+    "/users/{userId}/history/{channelId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryEntry" },
+      "description": "Recently watched channels for the authenticated user."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/RegisteredDevice" },
+      "description": "Registered streaming devices for the authenticated user."
+    },
+    "/users/{userId}/custom_channels/{channelId}": {
+      "schema": { "$ref": "#/entities/CustomChannel" },
+      "description": "User-added authorized streaming channels."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "KurdVision TV",
+  "description": "Modern Kurdish Live Television streaming platform for Android TV, Google TV, and Android mobile devices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
